@@ -19,8 +19,8 @@
 .card-choice{overflow:hidden}.card-choice .art-thumb{background-size:100% 100%;background-position:center;background-repeat:no-repeat;width:100%;aspect-ratio:4/5;border-radius:11px;background-size:cover;background-position:center;display:block}
 .card-preview{width:min(100%,330px);aspect-ratio:4/5;margin:14px auto;border-radius:8px;background-size:100% 100%;background-position:center center;background-repeat:no-repeat;position:relative;overflow:hidden;box-shadow:0 4px 18px #0002;color:#211b16;text-align:center;padding:0;display:block}
 .preview-message,.preview-date{position:absolute;left:10%;width:80%;margin:0;color:#17130f;font-family:"Courier New",monospace;font-weight:700;text-shadow:0 0 .5px currentColor;overflow-wrap:anywhere}
-.preview-message{left:13%;width:74%;top:31%;height:38%;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1.34;white-space:pre-wrap;word-break:normal}
-.preview-date{top:89%;font-size:19px;line-height:1.3}
+.preview-message{left:17%;width:66%;top:26.4%;height:auto;display:block;font-size:13px;line-height:1.34;white-space:pre-wrap;word-break:normal}
+.preview-date{top:0;font-size:17px;line-height:1.3}
 .preview-stamp{position:absolute;width:44px;height:44px;left:87%;top:76%;transform:translate(-50%,-50%);object-fit:contain;opacity:.82;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;filter:none;background:transparent;border:0;box-shadow:none}.preview-stamp.dragging{cursor:grabbing;filter:drop-shadow(0 0 3px rgba(0,0,0,.35))}.char-count{font-size:12px;color:var(--muted);text-align:right;margin-top:5px}.card-dialog{max-width:620px}
 @media(max-width:650px){.collection-tabs button{font-size:12px}.card-preview{width:min(100%,300px)}}
 @media(max-width:650px){header{padding:17px 16px 10px}.brand h1{font-size:18px}.brand p{font-size:11px}.brand-icon{width:48px;height:48px}.refresh-app{padding:7px 9px;font-size:11px}.wrap{padding:6px 15px 30px}.topline{align-items:flex-start;flex-direction:column}.topline h2{font-size:24px}.topline .primary{width:100%}.form-grid{grid-template-columns:1fr 1fr}.field.name{grid-column:1/-1}.year-grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.day{min-height:53px;padding:6px 2px}.surface{padding:13px}.tabs button{font-size:12px;padding:10px 4px}}
@@ -39,7 +39,7 @@
 <header>
 <img class="brand-icon" src="apple-touch-icon.png" alt="Cãozinho Mimo Cards" onerror="this.style.display='none'">
 <div class="brand"><h1>Mimo Cards Birthday</h1><p>Carinho lembrado o ano inteiro ♡</p></div>
-<div class="app-version"><span id="version-label">Versão 7.8</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
+<div class="app-version"><span id="version-label">Versão 7.9</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
 </header>
 <main class="wrap">
 <div class="topline"><div><h2>Seus aniversários</h2><p>Um jeitinho carinhoso de não esquecer datas especiais.</p></div><button class="primary" id="add-open">＋ Cadastrar aniversário</button></div>
@@ -75,7 +75,7 @@
 <input class="hidden" type="file" id="backup-file" accept=".json,application/json">
 </div>
 </section>
-<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 7.8</strong></p>
+<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 7.9</strong></p>
 </main>
 
 <div class="modal" id="birthday-modal">
@@ -99,7 +99,11 @@
 <div class="modal" id="month-modal"><div class="dialog"><div class="dialog-head"><h3 id="month-modal-title">Aniversários do mês</h3><button class="close" data-close="month-modal">×</button></div><div id="month-modal-list"></div></div></div>
 <div class="modal" id="card-modal"><div class="dialog card-dialog">
 <div class="dialog-head"><h3>Personalizar cartão</h3><button class="close" data-close="card-modal">×</button></div>
-<div class="field"><label for="card-message">Mensagem personalizada</label><textarea id="card-message" maxlength="300" rows="5" placeholder="Escreva sua mensagem...">Que seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!</textarea><div class="char-count" id="char-count">300 caracteres restantes</div></div>
+<div class="field"><label for="card-message">Mensagem personalizada</label><textarea id="card-message" maxlength="300" rows="5" placeholder="Escreva sua mensagem...">(Nome do destinatário)
+
+Que seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!
+
+(Nome do Remetente)</textarea><div class="char-count" id="char-count">300 caracteres restantes</div></div>
 <div class="field"><label for="card-date">Data</label><input id="card-date" type="date"></div>
 <div id="card-preview" class="card-preview"></div>
 <p class="note" style="text-align:center;margin-top:-5px">Toque no carimbo e arraste para qualquer lugar do cartão.</p>
@@ -301,7 +305,7 @@ document.querySelectorAll('[data-collection]').forEach(btn=>btn.onclick=()=>{
 });
 function openCard(id){
  activeCard=id;
- $('card-message').value='Que seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!';
+ $('card-message').value='(Nome do destinatário)\n\nQue seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!\n\n(Nome do Remetente)';
  const now=new Date();$('card-date').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
  updateCardPreview();$('card-modal').classList.add('open');
 }
@@ -333,7 +337,7 @@ function wrapCanvasText(ctx,text,maxWidth){
  return lines.length?lines:[''];
 }
 function getMessageLayout(text,ctx){
- const maxWidth=740,maxHeight=410;
+ const maxWidth=650,maxHeight=560;
  let font=40,lines=[],lineHeight=font*1.34;
  while(font>=30){
   ctx.font=`700 ${font}px "Courier New",monospace`;
@@ -378,14 +382,19 @@ function updateCardPreview(){
  const measure=document.createElement('canvas').getContext('2d');
  const current=$('card-message').value;
  const layout=getMessageLayout(current,measure);
+ const textTop=330;
  if(layout){
   msg.textContent=layout.lines.join('\n');
   msg.style.fontSize=(layout.font*.33)+'px';
   msg.style.lineHeight='1.34';
+  msg.style.top=(textTop/1250*100)+'%';
+  date.style.top=((textTop+layout.height+42)/1250*100)+'%';
  }else{
   msg.textContent=current;
   msg.style.fontSize='9.9px';
   msg.style.lineHeight='1.34';
+  msg.style.top=(textTop/1250*100)+'%';
+  date.style.top='88%';
  }
  date.style.display=date.textContent?'block':'none';
  // Count only characters that pass the exact same line-wrap/font/height rules as JPEG export.
@@ -419,7 +428,7 @@ function loadCardImage(src){
  });
 }
 async function makeJpeg(){
- const maxWidth=740;
+ const maxWidth=650;
  const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1250;
  const ctx=canvas.getContext('2d');const img=await loadCardImage(getCardArt(activeCard));
  ctx.drawImage(img,0,0,1000,1250);ctx.textAlign='center';ctx.textBaseline='middle';
@@ -429,9 +438,9 @@ async function makeJpeg(){
  const {font,lines,lineHeight}=layout;
  ctx.fillStyle='#17130f';ctx.shadowColor='rgba(255,250,240,.18)';ctx.shadowBlur=0;
  ctx.font=`700 ${font}px "Courier New",monospace`;
- const messageHeight=lines.length*lineHeight;let y=625-messageHeight/2;
+ const messageTop=330;let y=messageTop;
  lines.forEach(line=>{ctx.fillText(line,500,y+lineHeight/2,maxWidth);y+=lineHeight});
- if(date){ctx.font='700 35px "Courier New",monospace';ctx.fillText(date,500,1110,maxWidth)}
+ if(date){ctx.font='700 32px "Courier New",monospace';ctx.fillText(date,500,y+42,maxWidth)}
  const stampImg=await loadCardImage(STAMP_DATA);
  const stampPosition=getStampPosition();
  ctx.save();ctx.globalAlpha=.82;ctx.filter='none';ctx.drawImage(stampImg,stampPosition.x*canvas.width-50,stampPosition.y*canvas.height-50,100,100);ctx.restore();
