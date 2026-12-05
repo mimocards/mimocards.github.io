@@ -39,7 +39,7 @@
 <header>
 <img class="brand-icon" src="apple-touch-icon.png" alt="Cãozinho Mimo Cards" onerror="this.style.display='none'">
 <div class="brand"><h1>Mimo Cards Birthday</h1><p>Carinho lembrado o ano inteiro ♡</p></div>
-<div class="app-version"><span id="version-label">Versão 7.9</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
+<div class="app-version"><span id="version-label">Versão 8.2</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
 </header>
 <main class="wrap">
 <div class="topline"><div><h2>Seus aniversários</h2><p>Um jeitinho carinhoso de não esquecer datas especiais.</p></div><button class="primary" id="add-open">＋ Cadastrar aniversário</button></div>
@@ -75,7 +75,7 @@
 <input class="hidden" type="file" id="backup-file" accept=".json,application/json">
 </div>
 </section>
-<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 7.9</strong></p>
+<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.2</strong></p>
 </main>
 
 <div class="modal" id="birthday-modal">
@@ -99,11 +99,11 @@
 <div class="modal" id="month-modal"><div class="dialog"><div class="dialog-head"><h3 id="month-modal-title">Aniversários do mês</h3><button class="close" data-close="month-modal">×</button></div><div id="month-modal-list"></div></div></div>
 <div class="modal" id="card-modal"><div class="dialog card-dialog">
 <div class="dialog-head"><h3>Personalizar cartão</h3><button class="close" data-close="card-modal">×</button></div>
-<div class="field"><label for="card-message">Mensagem personalizada</label><textarea id="card-message" maxlength="300" rows="5" placeholder="Escreva sua mensagem...">(Nome do destinatário)
+<div class="field"><label for="card-message">Mensagem personalizada</label><textarea id="card-message" maxlength="300" rows="5" placeholder="Escreva sua mensagem...">[Destinatário]
 
 Que seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!
 
-(Nome do Remetente)</textarea><div class="char-count" id="char-count">300 caracteres restantes</div></div>
+[Remetente]</textarea><div class="char-count" id="char-count">300 caracteres restantes</div></div>
 <div class="field"><label for="card-date">Data</label><input id="card-date" type="date"></div>
 <div id="card-preview" class="card-preview"></div>
 <p class="note" style="text-align:center;margin-top:-5px">Toque no carimbo e arraste para qualquer lugar do cartão.</p>
@@ -305,7 +305,7 @@ document.querySelectorAll('[data-collection]').forEach(btn=>btn.onclick=()=>{
 });
 function openCard(id){
  activeCard=id;
- $('card-message').value='(Nome do destinatário)\n\nQue seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!\n\n(Nome do Remetente)';
+ $('card-message').value='[Destinatário]\n\nQue seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!\n\n[Remetente]';
  const now=new Date();$('card-date').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
  updateCardPreview();$('card-modal').classList.add('open');
 }
@@ -336,8 +336,20 @@ function wrapCanvasText(ctx,text,maxWidth){
  }
  return lines.length?lines:[''];
 }
+function getCardTextRegion(){
+ // Margens mais livres nos seis modelos artesanais apontados pela usuária.
+ const regions={
+  30:{left:250,width:500,top:270,maxWidth:460}, // Flores e xadrez rosa
+  31:{left:220,width:560,top:270,maxWidth:520}, // Viagem vintage
+  32:{left:220,width:560,top:270,maxWidth:520}, // Lavanda e renda
+  33:{left:220,width:560,top:270,maxWidth:520}, // Suculenta e kraft
+  34:{left:380,width:500,top:270,maxWidth:460}, // Girassóis no jarro
+  35:{left:220,width:560,top:270,maxWidth:520}  // Balões de tecido
+ };
+ return regions[Number(activeCard)]||{left:170,width:660,top:330,maxWidth:650};
+}
 function getMessageLayout(text,ctx){
- const maxWidth=650,maxHeight=560;
+ const maxWidth=getCardTextRegion().maxWidth,maxHeight=560;
  let font=40,lines=[],lineHeight=font*1.34;
  while(font>=30){
   ctx.font=`700 ${font}px "Courier New",monospace`;
@@ -382,13 +394,16 @@ function updateCardPreview(){
  const measure=document.createElement('canvas').getContext('2d');
  const current=$('card-message').value;
  const layout=getMessageLayout(current,measure);
- const textTop=330;
+ const region=getCardTextRegion();
+ const textTop=region.top;
+ msg.style.left=(region.left/10)+'%';msg.style.width=(region.width/10)+'%';
+ date.style.left=(region.left/10)+'%';date.style.width=(region.width/10)+'%';
  if(layout){
   msg.textContent=layout.lines.join('\n');
   msg.style.fontSize=(layout.font*.33)+'px';
   msg.style.lineHeight='1.34';
   msg.style.top=(textTop/1250*100)+'%';
-  date.style.top=((textTop+layout.height+42)/1250*100)+'%';
+  date.style.top=((textTop+layout.height+22)/1250*100)+'%';
  }else{
   msg.textContent=current;
   msg.style.fontSize='9.9px';
@@ -438,9 +453,11 @@ async function makeJpeg(){
  const {font,lines,lineHeight}=layout;
  ctx.fillStyle='#17130f';ctx.shadowColor='rgba(255,250,240,.18)';ctx.shadowBlur=0;
  ctx.font=`700 ${font}px "Courier New",monospace`;
- const messageTop=330;let y=messageTop;
- lines.forEach(line=>{ctx.fillText(line,500,y+lineHeight/2,maxWidth);y+=lineHeight});
- if(date){ctx.font='700 32px "Courier New",monospace';ctx.fillText(date,500,y+42,maxWidth)}
+ const region=getCardTextRegion();
+ const messageTop=region.top;let y=messageTop;
+ const centerX=region.left+region.width/2;
+ lines.forEach(line=>{ctx.fillText(line,centerX,y+lineHeight/2,region.maxWidth);y+=lineHeight});
+ if(date){ctx.font='700 32px "Courier New",monospace';ctx.fillText(date,centerX,y+22,region.maxWidth)}
  const stampImg=await loadCardImage(STAMP_DATA);
  const stampPosition=getStampPosition();
  ctx.save();ctx.globalAlpha=.82;ctx.filter='none';ctx.drawImage(stampImg,stampPosition.x*canvas.width-50,stampPosition.y*canvas.height-50,100,100);ctx.restore();
