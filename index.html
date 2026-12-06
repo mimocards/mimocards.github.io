@@ -39,7 +39,7 @@
 <header>
 <img class="brand-icon" src="apple-touch-icon.png" alt="Cãozinho Mimo Cards" onerror="this.style.display='none'">
 <div class="brand"><h1>Mimo Cards Birthday</h1><p>Carinho lembrado o ano inteiro ♡</p></div>
-<div class="app-version"><span id="version-label">Versão 8.3</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
+<div class="app-version"><span id="version-label">Versão 8.4</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
 </header>
 <main class="wrap">
 <div class="topline"><div><h2>Seus aniversários</h2><p>Um jeitinho carinhoso de não esquecer datas especiais.</p></div><button class="primary" id="add-open">＋ Cadastrar aniversário</button></div>
@@ -75,7 +75,7 @@
 <input class="hidden" type="file" id="backup-file" accept=".json,application/json">
 </div>
 </section>
-<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.3</strong></p>
+<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.4</strong></p>
 </main>
 
 <div class="modal" id="birthday-modal">
@@ -253,6 +253,12 @@ CARD_ARTS[43]="assets/cartoes/retro_03_camera_filme.jpg";
 CARD_ARTS[44]="assets/cartoes/retro_04_radio_presentes.jpg";
 CARD_ARTS[45]="assets/cartoes/retro_05_tv_flores.jpg";
 CARD_ARTS[46]="assets/cartoes/retro_06_camera_telefone.jpg";
+CARD_ARTS[47]="assets/cartoes/retro_anos80_fliperama.jpg";
+CARD_ARTS[48]="assets/cartoes/retro_anos80_computador.jpg";
+CARD_ARTS[49]="assets/cartoes/retro_anos80_patinacao.jpg";
+CARD_ARTS[50]="assets/cartoes/retro_anos80_radio_fitas.jpg";
+CARD_ARTS[51]="assets/cartoes/retro_anos80_boombox.jpg";
+CARD_ARTS[52]="assets/cartoes/retro_anos80_tv_vhs.jpg";
 
 
 
@@ -292,7 +298,13 @@ const cardModels=[
  {id:43,collection:'retro',name:'Fotografia e filmes'},
  {id:44,collection:'retro',name:'Rádio e presentes'},
  {id:45,collection:'retro',name:'Flores e televisão antiga'},
- {id:46,collection:'retro',name:'Câmera e telefone retrô'}
+ {id:46,collection:'retro',name:'Câmera e telefone retrô'},
+ {id:47,collection:'retro',name:'Fliperama anos 80'},
+ {id:48,collection:'retro',name:'Computador anos 80'},
+ {id:49,collection:'retro',name:'Patins e cores dos anos 80'},
+ {id:50,collection:'retro',name:'Rádio e fitas cassete'},
+ {id:51,collection:'retro',name:'Boombox anos 80'},
+ {id:52,collection:'retro',name:'TV e videocassete'}
 ];
 const CUSTOM_ARTS_KEY='mimo-custom-card-arts-v1';
 function readCustomArts(){try{const a=JSON.parse(localStorage.getItem(CUSTOM_ARTS_KEY)||'[]');return Array.isArray(a)?a:[]}catch{return[]}}
