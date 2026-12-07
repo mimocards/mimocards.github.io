@@ -39,7 +39,7 @@
 <header>
 <img class="brand-icon" src="apple-touch-icon.png" alt="Cãozinho Mimo Cards" onerror="this.style.display='none'">
 <div class="brand"><h1>Mimo Cards Birthday</h1><p>Carinho lembrado o ano inteiro ♡</p></div>
-<div class="app-version"><span id="version-label">Versão 8.5</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
+<div class="app-version"><span id="version-label">Versão 8.6</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
 </header>
 <main class="wrap">
 <div class="topline"><div><h2>Seus aniversários</h2><p>Um jeitinho carinhoso de não esquecer datas especiais.</p></div><button class="primary" id="add-open">＋ Cadastrar aniversário</button></div>
@@ -62,7 +62,7 @@
 <section class="panel" id="panel-cards"><div class="surface">
 <div class="calendar-head"><h3>Cartões de aniversário</h3></div>
 <p class="note">Escolha uma coleção e depois um modelo para personalizar e compartilhar seu cartão.</p>
-<div class="collection-tabs" id="collection-tabs"><button class="active" data-collection="minimalista">Minimalista</button><button data-collection="floral">Floral</button><button data-collection="alegre">Alegre e Festivo</button><button data-collection="artesanal">Artesanal</button><button data-collection="retro">Retrô</button></div>
+<div class="collection-tabs" id="collection-tabs"><button class="active" data-collection="minimalista">Minimalista</button><button data-collection="floral">Floral</button><button data-collection="alegre">Alegre e Festivo</button><button data-collection="artesanal">Artesanal</button><button data-collection="anos60">Anos 60</button><button data-collection="anos70">Anos 70</button><button data-collection="anos80">Anos 80</button></div>
 <div class="cards" id="card-choices"></div>
 </div></section>
 <section class="surface" style="margin-top:18px">
@@ -75,7 +75,7 @@
 <input class="hidden" type="file" id="backup-file" accept=".json,application/json">
 </div>
 </section>
-<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.5</strong></p>
+<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.6</strong></p>
 </main>
 
 <div class="modal" id="birthday-modal">
@@ -247,18 +247,18 @@ CARD_ARTS[37]="assets/cartoes/artesanal_08_montanhas_trilha.jpg";
 CARD_ARTS[38]="assets/cartoes/artesanal_09_cavalo_campo.jpg";
 CARD_ARTS[39]="assets/cartoes/artesanal_10_recortes_festivos.jpg";
 CARD_ARTS[40]="assets/cartoes/artesanal_11_bordado_feltro.jpg";
-CARD_ARTS[41]="assets/cartoes/retro_01_camera_radio.jpg";
-CARD_ARTS[42]="assets/cartoes/retro_02_tv_cinema.jpg";
-CARD_ARTS[43]="assets/cartoes/retro_03_camera_filme.jpg";
-CARD_ARTS[44]="assets/cartoes/retro_04_radio_presentes.jpg";
-CARD_ARTS[45]="assets/cartoes/retro_05_tv_flores.jpg";
-CARD_ARTS[46]="./assets/cartoes/retro_06_camera_telefone.jpg?v=8.5";
-CARD_ARTS[47]="./assets/cartoes/retro_anos80_fliperama.jpg?v=8.5";
-CARD_ARTS[48]="./assets/cartoes/retro_anos80_computador.jpg?v=8.5";
-CARD_ARTS[49]="./assets/cartoes/retro_anos80_patinacao.jpg?v=8.5";
-CARD_ARTS[50]="./assets/cartoes/retro_anos80_radio_fitas.jpg?v=8.5";
-CARD_ARTS[51]="./assets/cartoes/retro_anos80_boombox.jpg?v=8.5";
-CARD_ARTS[52]="./assets/cartoes/retro_anos80_tv_vhs.jpg?v=8.5";
+CARD_ARTS[41]="assets/cartoes/anos_60_01_telefone_camera_radio.jpg";
+CARD_ARTS[42]="assets/cartoes/anos_60_02_jukebox_car.jpg";
+CARD_ARTS[43]="assets/cartoes/anos_60_03_camera_disco_vinil.jpg";
+CARD_ARTS[44]="assets/cartoes/anos_60_04_radio_scooter.jpg";
+CARD_ARTS[45]="assets/cartoes/anos_70_01_van_paz.jpg";
+CARD_ARTS[46]="assets/cartoes/anos_70_02_discoteca_vinil.jpg";
+CARD_ARTS[47]="assets/cartoes/anos_70_03_danca_retro.jpg";
+CARD_ARTS[48]="assets/cartoes/anos_70_04_van_pôr_do_sol.jpg";
+CARD_ARTS[49]="assets/cartoes/anos_80_01_video_game.jpg";
+CARD_ARTS[50]="assets/cartoes/anos_80_02_fita_cassete.jpg";
+CARD_ARTS[51]="assets/cartoes/anos_80_03_patinacao.jpg";
+CARD_ARTS[52]="assets/cartoes/anos_80_04_boombox.jpg";
 
 
 
@@ -293,18 +293,19 @@ const cardModels=[
  {id:38,collection:'artesanal',name:'Cavalo no campo'},
  {id:39,collection:'artesanal',name:'Recortes festivos'},
  {id:40,collection:'artesanal',name:'Bordado e feltro'},
- {id:41,collection:'retro',name:'Câmera e rádio vintage'},
- {id:42,collection:'retro',name:'TV e cinema antigo'},
- {id:43,collection:'retro',name:'Fotografia e filmes'},
- {id:44,collection:'retro',name:'Rádio e presentes'},
- {id:45,collection:'retro',name:'Flores e televisão antiga'},
- {id:46,collection:'retro',name:'Câmera e telefone retrô'},
- {id:47,collection:'retro',name:'Fliperama anos 80'},
- {id:48,collection:'retro',name:'Computador anos 80'},
- {id:49,collection:'retro',name:'Patins e cores dos anos 80'},
- {id:50,collection:'retro',name:'Rádio e fitas cassete'},
- {id:51,collection:'retro',name:'Boombox anos 80'},
- {id:52,collection:'retro',name:'TV e videocassete'}
+
+ {id:41,collection:'anos60',name:'Telefone, câmera e rádio'},
+ {id:42,collection:'anos60',name:'Jukebox e automóvel'},
+ {id:43,collection:'anos60',name:'Disco e câmera'},
+ {id:44,collection:'anos60',name:'Rádio e scooter'},
+ {id:45,collection:'anos70',name:'Van e símbolo da paz'},
+ {id:46,collection:'anos70',name:'Disco e pista de dança'},
+ {id:47,collection:'anos70',name:'Dança e discoteca'},
+ {id:48,collection:'anos70',name:'Van ao pôr do sol'},
+ {id:49,collection:'anos80',name:'Videogame retrô'},
+ {id:50,collection:'anos80',name:'Fitas cassete e rádio'},
+ {id:51,collection:'anos80',name:'Patins coloridos'},
+ {id:52,collection:'anos80',name:'Boombox e música'},
 ];
 const CUSTOM_ARTS_KEY='mimo-custom-card-arts-v1';
 function readCustomArts(){try{const a=JSON.parse(localStorage.getItem(CUSTOM_ARTS_KEY)||'[]');return Array.isArray(a)?a:[]}catch{return[]}}
