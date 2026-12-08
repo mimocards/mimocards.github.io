@@ -39,7 +39,7 @@
 <header>
 <img class="brand-icon" src="apple-touch-icon.png" alt="Cãozinho Mimo Cards" onerror="this.style.display='none'">
 <div class="brand"><h1>Mimo Cards Birthday</h1><p>Carinho lembrado o ano inteiro ♡</p></div>
-<div class="app-version"><span id="version-label">Versão 8.7</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
+<div class="app-version"><span id="version-label">Versão 8.6</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
 </header>
 <main class="wrap">
 <div class="topline"><div><h2>Seus aniversários</h2><p>Um jeitinho carinhoso de não esquecer datas especiais.</p></div><button class="primary" id="add-open">＋ Cadastrar aniversário</button></div>
@@ -62,7 +62,7 @@
 <section class="panel" id="panel-cards"><div class="surface">
 <div class="calendar-head"><h3>Cartões de aniversário</h3></div>
 <p class="note">Escolha uma coleção e depois um modelo para personalizar e compartilhar seu cartão.</p>
-<div class="collection-tabs" id="collection-tabs"><button class="active" data-collection="minimalista">Minimalista</button><button data-collection="floral">Floral</button><button data-collection="alegre">Alegre e Festivo</button><button data-collection="artesanal">Artesanal</button><button data-collection="retro">Retrô</button></div>
+<div class="collection-tabs" id="collection-tabs"><button class="active" data-collection="minimalista">Minimalista</button><button data-collection="floral">Floral</button><button data-collection="alegre">Alegre e Festivo</button><button data-collection="artesanal">Artesanal</button><button data-collection="retro">Retrô</button><button data-collection="fe">Fé e Bênçãos</button></div>
 <div class="cards" id="card-choices"></div>
 </div></section>
 <section class="surface" style="margin-top:18px">
@@ -75,7 +75,7 @@
 <input class="hidden" type="file" id="backup-file" accept=".json,application/json">
 </div>
 </section>
-<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.7</strong></p>
+<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.6</strong></p>
 </main>
 
 <div class="modal" id="birthday-modal">
@@ -247,19 +247,32 @@ CARD_ARTS[37]="assets/cartoes/artesanal_08_montanhas_trilha.jpg";
 CARD_ARTS[38]="assets/cartoes/artesanal_09_cavalo_campo.jpg";
 CARD_ARTS[39]="assets/cartoes/artesanal_10_recortes_festivos.jpg";
 CARD_ARTS[40]="assets/cartoes/artesanal_11_bordado_feltro.jpg";
-CARD_ARTS[41]="assets/cartoes/anos_60_01_telefone_camera_radio.jpg";
-CARD_ARTS[42]="assets/cartoes/anos_60_02_jukebox_car.jpg";
-CARD_ARTS[43]="assets/cartoes/anos_60_03_camera_disco_vinil.jpg";
-CARD_ARTS[44]="assets/cartoes/anos_60_04_radio_scooter.jpg";
-CARD_ARTS[45]="assets/cartoes/anos_70_01_van_paz.jpg";
-CARD_ARTS[46]="assets/cartoes/anos_70_02_discoteca_vinil.jpg";
-CARD_ARTS[47]="assets/cartoes/anos_70_03_danca_retro.jpg";
-CARD_ARTS[48]="assets/cartoes/anos_70_04_van_pôr_do_sol.jpg";
-CARD_ARTS[49]="assets/cartoes/anos_80_01_video_game.jpg";
-CARD_ARTS[50]="assets/cartoes/anos_80_02_fita_cassete.jpg";
-CARD_ARTS[51]="assets/cartoes/anos_80_03_patinacao.jpg";
-CARD_ARTS[52]="assets/cartoes/anos_80_04_boombox.jpg";
+CARD_ARTS[41]="assets/cartoes/retro_01_camera_radio.jpg";
+CARD_ARTS[42]="assets/cartoes/retro_02_tv_cinema.jpg";
+CARD_ARTS[43]="assets/cartoes/retro_03_camera_filme.jpg";
+CARD_ARTS[44]="assets/cartoes/retro_04_radio_presentes.jpg";
+CARD_ARTS[45]="assets/cartoes/retro_05_tv_flores.jpg";
+CARD_ARTS[46]="./assets/cartoes/retro_06_camera_telefone.jpg?v=8.5";
+CARD_ARTS[47]="./assets/cartoes/retro_anos80_fliperama.jpg?v=8.5";
+CARD_ARTS[48]="./assets/cartoes/retro_anos80_computador.jpg?v=8.5";
+CARD_ARTS[49]="./assets/cartoes/retro_anos80_patinacao.jpg?v=8.5";
+CARD_ARTS[50]="./assets/cartoes/retro_anos80_radio_fitas.jpg?v=8.5";
+CARD_ARTS[51]="./assets/cartoes/retro_anos80_boombox.jpg?v=8.5";
+CARD_ARTS[52]="./assets/cartoes/retro_anos80_tv_vhs.jpg?v=8.5";
 
+
+CARD_ARTS[53]="assets/cartoes/fe_bencaos_01_caminho_de_fe.jpg";
+CARD_ARTS[54]="assets/cartoes/fe_bencaos_02_pomba_ceu_azul.jpg";
+CARD_ARTS[55]="assets/cartoes/fe_bencaos_03_cruz_flores.jpg";
+CARD_ARTS[56]="assets/cartoes/fe_bencaos_04_lavanda.jpg";
+CARD_ARTS[57]="assets/cartoes/fe_bencaos_05_oracao.jpg";
+CARD_ARTS[58]="assets/cartoes/fe_bencaos_06_biblia_rosas.jpg";
+CARD_ARTS[59]="assets/cartoes/fe_bencaos_07_lago.jpg";
+CARD_ARTS[60]="assets/cartoes/fe_bencaos_08_oliveira.jpg";
+CARD_ARTS[61]="assets/cartoes/fe_bencaos_09_hortensias.jpg";
+CARD_ARTS[62]="assets/cartoes/fe_bencaos_10_arco_rosas.jpg";
+CARD_ARTS[63]="assets/cartoes/fe_bencaos_11_luz_lirios.jpg";
+CARD_ARTS[64]="assets/cartoes/fe_bencaos_12_cruz_campo.jpg";
 
 
 const cardModels=[
@@ -293,19 +306,30 @@ const cardModels=[
  {id:38,collection:'artesanal',name:'Cavalo no campo'},
  {id:39,collection:'artesanal',name:'Recortes festivos'},
  {id:40,collection:'artesanal',name:'Bordado e feltro'},
-
- {id:41,collection:'retro',name:'Telefone, câmera e rádio'},
- {id:42,collection:'retro',name:'Jukebox e automóvel'},
- {id:43,collection:'retro',name:'Disco e câmera'},
- {id:44,collection:'retro',name:'Rádio e scooter'},
- {id:45,collection:'retro',name:'Van e símbolo da paz'},
- {id:46,collection:'retro',name:'Disco e pista de dança'},
- {id:47,collection:'retro',name:'Dança e discoteca'},
- {id:48,collection:'retro',name:'Van ao pôr do sol'},
- {id:49,collection:'retro',name:'Videogame retrô'},
- {id:50,collection:'retro',name:'Fitas cassete e rádio'},
- {id:51,collection:'retro',name:'Patins coloridos'},
- {id:52,collection:'retro',name:'Boombox e música'},
+ {id:41,collection:'retro',name:'Câmera e rádio vintage'},
+ {id:42,collection:'retro',name:'TV e cinema antigo'},
+ {id:43,collection:'retro',name:'Fotografia e filmes'},
+ {id:44,collection:'retro',name:'Rádio e presentes'},
+ {id:45,collection:'retro',name:'Flores e televisão antiga'},
+ {id:46,collection:'retro',name:'Câmera e telefone retrô'},
+ {id:47,collection:'retro',name:'Fliperama anos 80'},
+ {id:48,collection:'retro',name:'Computador anos 80'},
+ {id:49,collection:'retro',name:'Patins e cores dos anos 80'},
+ {id:50,collection:'retro',name:'Rádio e fitas cassete'},
+ {id:51,collection:'retro',name:'Boombox anos 80'},
+ {id:52,collection:'retro',name:'TV e videocassete'},
+ {id:53,collection:'fe',name:'Caminho de fé'},
+ {id:54,collection:'fe',name:'Pomba e céu azul'},
+ {id:55,collection:'fe',name:'Cruz e flores brancas'},
+ {id:56,collection:'fe',name:'Lavanda ao entardecer'},
+ {id:57,collection:'fe',name:'Mãos em oração'},
+ {id:58,collection:'fe',name:'Bíblia e rosas'},
+ {id:59,collection:'fe',name:'Lago ao pôr do sol'},
+ {id:60,collection:'fe',name:'Ramos de oliveira'},
+ {id:61,collection:'fe',name:'Hortênsias e Bíblia'},
+ {id:62,collection:'fe',name:'Arco de rosas'},
+ {id:63,collection:'fe',name:'Luz e lírios'},
+ {id:64,collection:'fe',name:'Cruz no campo'}
 ];
 const CUSTOM_ARTS_KEY='mimo-custom-card-arts-v1';
 function readCustomArts(){try{const a=JSON.parse(localStorage.getItem(CUSTOM_ARTS_KEY)||'[]');return Array.isArray(a)?a:[]}catch{return[]}}
@@ -330,7 +354,7 @@ document.querySelectorAll('[data-collection]').forEach(btn=>btn.onclick=()=>{
 });
 function openCard(id){
  activeCard=id;
- $('card-message').value='[Destinatário]\n\nQue seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!\n\n[Remetente]';
+ $('card-message').value=(String(id).match(/^(53|54|55|56|57|58|59|60|61|62|63|64)$/))?'(Destinatário)\n\nQue Deus abençoe sua vida neste novo ciclo, ilumine seus caminhos e renove suas forças a cada amanhecer.\n\nQue nunca lhe faltem fé para seguir em frente, esperança para acreditar nos seus sonhos, saúde, paz e motivos para agradecer.\n\nQue o amor de Deus esteja sempre presente em seu coração e que suas bênçãos acompanhem cada passo da sua jornada.\n\nFeliz aniversário!\n\nCom carinho,\n\n(Remetente)':'[Destinatário]\n\nQue seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!\n\n[Remetente]';
  const now=new Date();$('card-date').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
  updateCardPreview();$('card-modal').classList.add('open');
 }
@@ -364,6 +388,7 @@ function wrapCanvasText(ctx,text,maxWidth){
 function getCardTextRegion(){
  // Margens mais livres nos seis modelos artesanais apontados pela usuária.
  const regions={
+  53:{left:170,width:660,top:245,maxWidth:650},54:{left:170,width:660,top:245,maxWidth:650},55:{left:170,width:660,top:245,maxWidth:650},56:{left:170,width:660,top:245,maxWidth:650},57:{left:170,width:660,top:245,maxWidth:650},58:{left:170,width:660,top:245,maxWidth:650},59:{left:170,width:660,top:245,maxWidth:650},60:{left:170,width:660,top:245,maxWidth:650},61:{left:170,width:660,top:245,maxWidth:650},62:{left:170,width:660,top:245,maxWidth:650},63:{left:170,width:660,top:245,maxWidth:650},64:{left:170,width:660,top:245,maxWidth:650},
   30:{left:250,width:500,top:270,maxWidth:460}, // Flores e xadrez rosa
   31:{left:220,width:560,top:270,maxWidth:520}, // Viagem vintage
   32:{left:220,width:560,top:270,maxWidth:520}, // Lavanda e renda
