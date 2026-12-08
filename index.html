@@ -99,7 +99,7 @@
 <div class="modal" id="month-modal"><div class="dialog"><div class="dialog-head"><h3 id="month-modal-title">Aniversários do mês</h3><button class="close" data-close="month-modal">×</button></div><div id="month-modal-list"></div></div></div>
 <div class="modal" id="card-modal"><div class="dialog card-dialog">
 <div class="dialog-head"><h3>Personalizar cartão</h3><button class="close" data-close="card-modal">×</button></div>
-<div class="field"><label for="card-message">Mensagem personalizada</label><textarea id="card-message" maxlength="300" rows="5" placeholder="Escreva sua mensagem...">[Destinatário]
+<div class="field"><label for="card-message">Mensagem personalizada</label><textarea id="card-message" maxlength="500" rows="5" placeholder="Escreva sua mensagem...">[Destinatário]
 
 Que seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!
 
@@ -108,7 +108,7 @@ Que seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz ani
 <div id="card-preview" class="card-preview"></div>
 <p class="note" style="text-align:center;margin-top:-5px">Toque no carimbo e arraste para qualquer lugar do cartão.</p>
 <div class="form-actions"><button class="primary" id="save-jpeg">Salvar imagem JPEG</button><button class="secondary" id="share-jpeg">Compartilhar</button></div>
-<p class="note">Personalize a mensagem (até 300 caracteres) e escolha a data do cartão.</p>
+<p class="note">Personalize a mensagem e escolha a data do cartão. O limite varia conforme o modelo.</p>
 </div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -399,9 +399,11 @@ function getCardTextRegion(){
  return regions[Number(activeCard)]||{left:170,width:660,top:330,maxWidth:650};
 }
 function getMessageLayout(text,ctx){
- const maxWidth=getCardTextRegion().maxWidth,maxHeight=560;
+ const isFaith=Number(activeCard)>=53&&Number(activeCard)<=64;
+ const maxWidth=getCardTextRegion().maxWidth,maxHeight=isFaith?740:560;
  let font=40,lines=[],lineHeight=font*1.34;
- while(font>=30){
+ const minFont=isFaith?23:30;
+ while(font>=minFont){
   ctx.font=`700 ${font}px "Courier New",monospace`;
   lines=wrapCanvasText(ctx,text,maxWidth);
   lineHeight=font*1.34;
@@ -463,12 +465,14 @@ function updateCardPreview(){
  }
  date.style.display=date.textContent?'block':'none';
  // Count only characters that pass the exact same line-wrap/font/height rules as JPEG export.
+ const limit=(Number(activeCard)>=53&&Number(activeCard)<=64)?500:300;
  let remaining=0;
- for(let n=1;n<=300-current.length;n++){
+ for(let n=1;n<=limit-current.length;n++){
   if(getMessageLayout(current+'x'.repeat(n),measure)) remaining=n;
   else break;
  }
- $('char-count').textContent=`${remaining} caracteres ainda cabem neste cartão (limite de 300)`;
+ $('char-count').textContent=`${remaining} caracteres ainda cabem neste cartão (limite de ${limit})`;
+ $('card-message').maxLength=limit;
  $('card-message').dataset.remaining=String(remaining);
 }
 ['card-message','card-date'].forEach(id=>$(id).addEventListener('input',updateCardPreview));
@@ -478,7 +482,8 @@ $('card-message').addEventListener('beforeinput',e=>{
  const insert=e.data??(e.dataTransfer?.getData('text/plain')||'');
  const candidate=el.value.slice(0,start)+insert+el.value.slice(end);
  const ctx=document.createElement('canvas').getContext('2d');
- if(candidate.length>300||!getMessageLayout(candidate,ctx)){
+ const limit=(Number(activeCard)>=53&&Number(activeCard)<=64)?500:300;
+ if(candidate.length>limit||!getMessageLayout(candidate,ctx)){
   e.preventDefault();
   toast('Este cartão atingiu o limite de texto. Apague algum trecho para continuar.');
  }
