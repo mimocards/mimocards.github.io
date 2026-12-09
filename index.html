@@ -354,7 +354,7 @@ document.querySelectorAll('[data-collection]').forEach(btn=>btn.onclick=()=>{
 });
 function openCard(id){
  activeCard=id;
- $('card-message').value=(String(id).match(/^(53|54|55|56|57|58|59|60|61|62|63|64)$/))?'(Destinatário)\n\nQue Deus abençoe sua vida neste novo ciclo, ilumine seus caminhos e renove suas forças a cada amanhecer.\n\nQue nunca lhe faltem fé para seguir em frente, esperança para acreditar nos seus sonhos, saúde, paz e motivos para agradecer.\n\nQue o amor de Deus esteja sempre presente em seu coração e que suas bênçãos acompanhem cada passo da sua jornada.\n\nFeliz aniversário!\n\nCom carinho,\n\n(Remetente)':'[Destinatário]\n\nQue seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!\n\n[Remetente]';
+ $('card-message').value=(String(id).match(/^(53|54|55|56|57|58|59|60|61|62|63|64)$/))?'(Destinatário)\n\nQue Deus abençoe sua vida neste novo ciclo, ilumine seus caminhos e renove suas forças.\n\nQue nunca lhe faltem fé, esperança, saúde, paz e motivos para agradecer.\n\nQue o amor de Deus esteja sempre em seu coração e que suas bênçãos acompanhem cada passo da sua jornada.\n\nFeliz aniversário!\n\nCom carinho,\n\n(Remetente)':'[Destinatário]\n\nQue seu novo ciclo seja cheio de saúde, alegria e momentos especiais. Feliz aniversário!\n\n[Remetente]';
  const now=new Date();$('card-date').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
  updateCardPreview();$('card-modal').classList.add('open');
 }
@@ -401,8 +401,8 @@ function getCardTextRegion(){
 function getMessageLayout(text,ctx){
  const isFaith=Number(activeCard)>=53&&Number(activeCard)<=64;
  const maxWidth=getCardTextRegion().maxWidth,maxHeight=isFaith?740:560;
- let font=40,lines=[],lineHeight=font*1.34;
- const minFont=isFaith?23:30;
+ let font=isFaith?48:40,lines=[],lineHeight=font*1.34;
+ const minFont=isFaith?36:30;
  while(font>=minFont){
   ctx.font=`700 ${font}px "Courier New",monospace`;
   lines=wrapCanvasText(ctx,text,maxWidth);
