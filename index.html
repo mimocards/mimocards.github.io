@@ -400,15 +400,28 @@ function getCardTextRegion(){
 }
 function getMessageLayout(text,ctx){
  const isFaith=Number(activeCard)>=53&&Number(activeCard)<=64;
- const maxWidth=getCardTextRegion().maxWidth,maxHeight=isFaith?740:560;
+ // Faith cards have a longer approved message. Give them a wider and taller
+ // text region, and only reduce the font as a last resort.
+ const region=getCardTextRegion();
+ const maxWidth=isFaith?700:region.maxWidth;
+ const maxHeight=isFaith?900:560;
  let font=isFaith?48:40,lines=[],lineHeight=font*1.34;
- const minFont=isFaith?36:30;
+ const minFont=isFaith?28:30;
  while(font>=minFont){
   ctx.font=`700 ${font}px "Courier New",monospace`;
   lines=wrapCanvasText(ctx,text,maxWidth);
   lineHeight=font*1.34;
   if(lines.length*lineHeight<=maxHeight) return {font,lines,lineHeight,height:lines.length*lineHeight};
   font-=1;
+ }
+ // Final safety fallback: fit the text to the available card area instead
+ // of failing JPEG export for a message already accepted by the editor.
+ if(isFaith){
+  font=28;
+  ctx.font=`700 ${font}px "Courier New",monospace`;
+  lines=wrapCanvasText(ctx,text,maxWidth);
+  lineHeight=font*1.25;
+  if(lines.length*lineHeight<=maxHeight) return {font,lines,lineHeight,height:lines.length*lineHeight};
  }
  return null;
 }
