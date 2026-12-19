@@ -39,7 +39,7 @@
 <header>
 <img class="brand-icon" src="apple-touch-icon.png" alt="Cãozinho Mimo Cards" onerror="this.style.display='none'">
 <div class="brand"><h1>Mimo Cards Birthday</h1><p>Carinho lembrado o ano inteiro ♡</p></div>
-<div class="app-version"><span id="version-label">Versão 8.7.1</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
+<div class="app-version"><span id="version-label">Versão 8.8</span><button id="refresh-app" class="refresh-app" type="button">↻ Atualizar</button></div>
 </header>
 <main class="wrap">
 <div class="topline"><div><h2>Seus aniversários</h2><p>Um jeitinho carinhoso de não esquecer datas especiais.</p></div><button class="primary" id="add-open">＋ Cadastrar aniversário</button></div>
@@ -75,7 +75,7 @@
 <input class="hidden" type="file" id="backup-file" accept=".json,application/json">
 </div>
 </section>
-<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.7.1</strong></p>
+<p class="footer">Mimo Cards Birthday · gratuito · sem cadastro · seus dados ficam no aparelho<strong>Versão 8.8</strong></p>
 </main>
 
 <div class="modal" id="birthday-modal">
@@ -242,6 +242,12 @@ CARD_ARTS[21]="assets/cartoes/alegre_04_preto_bege_dourado.jpg";
 CARD_ARTS[22]="assets/cartoes/alegre_05_azul_cinza_dourado.jpg";
 CARD_ARTS[23]="assets/cartoes/alegre_06_verde_oliva_bege.jpg";
 CARD_ARTS[26]="assets/cartoes/alegre_09_baloes_dourados_sobrios.jpg";
+CARD_ARTS[24]="assets/cartoes/alegre_10_girassois_e_presentes.jpg";
+CARD_ARTS[25]="assets/cartoes/alegre_11_bolo_com_frutas.jpg";
+CARD_ARTS[27]="assets/cartoes/alegre_12_presentes_e_estrelas.jpg";
+CARD_ARTS[28]="assets/cartoes/alegre_13_cupcake_e_baloes.jpg";
+CARD_ARTS[29]="assets/cartoes/alegre_14_lirios_e_baloes.jpg";
+
 CARD_ARTS[30]="assets/cartoes/artesanal_01_floral_xadrez.jpg";
 CARD_ARTS[31]="assets/cartoes/artesanal_02_viagem_vintage.jpg";
 CARD_ARTS[32]="assets/cartoes/artesanal_03_lavanda_renda.jpg";
@@ -253,6 +259,8 @@ CARD_ARTS[37]="assets/cartoes/artesanal_08_montanhas_trilha.jpg";
 CARD_ARTS[38]="assets/cartoes/artesanal_09_cavalo_campo.jpg";
 CARD_ARTS[39]="assets/cartoes/artesanal_10_recortes_festivos.jpg";
 CARD_ARTS[40]="assets/cartoes/artesanal_11_bordado_feltro.jpg";
+CARD_ARTS[71]="assets/cartoes/artesanal_12_abelhas_e_mel.jpg";
+
 CARD_ARTS[41]="assets/cartoes/retro_01_camera_radio.jpg";
 CARD_ARTS[42]="assets/cartoes/retro_02_tv_cinema.jpg";
 CARD_ARTS[43]="assets/cartoes/retro_03_camera_filme.jpg";
@@ -307,6 +315,11 @@ const cardModels=[
  {id:22,collection:'alegre',name:'Azul, cinza e dourado'},
  {id:23,collection:'alegre',name:'Verde-oliva e bege'},
  {id:26,collection:'alegre',name:'Balões e dourado'},
+ {id:24,collection:'alegre',name:'Girassóis e presentes'},
+ {id:25,collection:'alegre',name:'Bolo com frutas'},
+ {id:27,collection:'alegre',name:'Presentes e estrelas'},
+ {id:28,collection:'alegre',name:'Cupcake e balões'},
+ {id:29,collection:'alegre',name:'Lírios e balões'},
  {id:30,collection:'artesanal',name:'Flores e xadrez rosa'},
  {id:31,collection:'artesanal',name:'Viagem vintage'},
  {id:32,collection:'artesanal',name:'Lavanda e renda'},
@@ -318,6 +331,7 @@ const cardModels=[
  {id:38,collection:'artesanal',name:'Cavalo no campo'},
  {id:39,collection:'artesanal',name:'Recortes festivos'},
  {id:40,collection:'artesanal',name:'Bordado e feltro'},
+ {id:71,collection:'artesanal',name:'Abelhas e mel'},
  {id:41,collection:'retro',name:'Câmera e rádio vintage'},
  {id:42,collection:'retro',name:'TV e cinema antigo'},
  {id:43,collection:'retro',name:'Fotografia e filmes'},
@@ -406,7 +420,7 @@ function getCardTextRegion(){
   32:{left:220,width:560,top:270,maxWidth:520}, // Lavanda e renda
   33:{left:220,width:560,top:270,maxWidth:520}, // Suculenta e kraft
   34:{left:380,width:500,top:270,maxWidth:460}, // Girassóis no jarro
-  35:{left:220,width:560,top:270,maxWidth:520}  // Balões de tecido
+  35:{left:220,width:560,top:270,maxWidth:520}, // Balões de tecido\n  71:{left:220,width:560,top:270,maxWidth:520}  // Abelhas e mel
  };
  return regions[Number(activeCard)]||{left:170,width:660,top:330,maxWidth:650};
 }
